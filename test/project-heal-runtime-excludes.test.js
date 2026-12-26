@@ -93,8 +93,18 @@ describe('the three new TC runtime paths (#3579)', () => {
     assert.deepEqual(heal.RUNTIME_EXCLUDE_PATTERNS, [
       '.tangleclaw/outage-handoff.json',
       '.tangleclaw/rule-receipt-redelivery-state.json',
-      '.tangleclaw/outage-takeover-completed.json'
+      '.tangleclaw/outage-takeover-completed.json',
+      '.tangleclaw/secrets/'
     ]);
+  });
+
+  it('excludes the .tangleclaw/secrets directory', () => {
+    const repo = makeRepo();
+    write(repo, '.tangleclaw/secrets/chat-attachment.png', 'binary-ish');
+    heal.healOnLaunch(repo);
+    assert.equal(ignored(repo, '.tangleclaw/secrets/chat-attachment.png'), true, 'an uploaded chat attachment is excluded');
+    const status = git(repo, 'status', '--porcelain', '--untracked-files=all');
+    assert.doesNotMatch(status, /\.tangleclaw\/secrets/, 'the attachment does not dirty git status');
   });
 
   it('a project with none of the three files present still gets them in the block — the exclude is declared, not discovered', () => {
