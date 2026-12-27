@@ -513,6 +513,8 @@ button.tanglelens-node[aria-pressed="true"] .tanglelens-bar-label::before {
   font-weight: 700;
 }
 
+.tanglelens-qa-card .tanglelens-citation-link { color: #0b3d91; }
+
 .tanglelens-qa-card .tanglelens-badge.is-verified { background: #143024; color: #b6f3cf; }
 .tanglelens-qa-card .tanglelens-badge.is-inferred { background: #3a2e10; color: #ffd98a; }
 .tanglelens-qa-card .tanglelens-badge.is-unverified { background: #3a1c1c; color: #ffc1c1; }

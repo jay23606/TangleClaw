@@ -408,6 +408,7 @@ describe('TangleLens stage Q&A overlay (#3433)', () => {
     assert.equal(text(card, '.tanglelens-badge'), 'Inferred');
     const link = card.querySelector('.tanglelens-citation-link');
     assert.equal(link.href, 'https://github.com/Jason-Vaughan/TangleClaw/issues/3433');
+    assert.match(CSS, /\.tanglelens-qa-card\s+\.tanglelens-citation-link\s*\{\s*color:\s*#0b3d91;?\s*\}/);
     assert.equal(root.querySelector('.is-spotlight').getAttribute('data-key'), 'open');
     const rendered = root.text + JSON.stringify(audience.stage.getState());
     ['UNAPPROVED DRAFT LEAK', 'OPERATOR NOTE LEAK', 'honeypot-secret', 'bot-field', '203.0.113.8', 'evil.example', '/dashboard', 'file://', 'secret=1'].forEach((leak) => {

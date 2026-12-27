@@ -4,6 +4,9 @@ All notable changes to TangleClaw are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- The links under an approved question on the TangleLens audience stage are dark blue (`#0b3d91`, about 10 to 1 on the white card) instead of pale blue on white, which was about 1.2 to 1. The links on the dark stage keep their colour (#4400).
+
 ## [6.8.29] - 2026-12-26
 
 Known limits, and what to do before and after installing: [the v6.8.29 release document](https://github.com/Jason-Vaughan/TangleClaw/blob/v6.8.29/docs/releases/v6.8.29.md).
